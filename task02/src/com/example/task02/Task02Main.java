@@ -15,9 +15,20 @@ public class Task02Main {
     }
 
     public static IntStream cycleGrayCode(int n) {
+        if (n < 1 || n > 16) {
+            throw new IllegalArgumentException("Bit count must be between 1 and 16.");
+        }
 
-        return null; // your implementation here
-
+        int size = calculateTwoRaisedTo(n);
+        return IntStream.iterate(0, x -> (x + 1) % size) // "% size" is to cycle back to 0
+                .map(Task02Main::calculateGrayCode);
     }
 
+    private static int calculateTwoRaisedTo(int power) {
+        return 1 << power; // 100, 1000, 10000, ...
+    }
+
+    private static int calculateGrayCode(int value) {
+        return value ^ (value >> 1);
+    }
 }
