@@ -22,8 +22,13 @@ public class Task01Main {
             Predicate<? super T> condition,
             Function<? super T, ? extends U> ifTrue,
             Function<? super T, ? extends U> ifFalse) {
+        if(condition == null || ifTrue == null || ifFalse == null)
+            throw new NullPointerException();
 
-        return null; // your implementation here
-
+        return t -> {
+            if(condition.test(t))
+                return ifTrue.apply(t);
+            return ifFalse.apply(t);
+        };
     }
 }
