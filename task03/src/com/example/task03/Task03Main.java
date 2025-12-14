@@ -3,6 +3,7 @@ package com.example.task03;
 import java.util.Comparator;
 import java.util.function.BiConsumer;
 import java.util.stream.Stream;
+import java.util.Iterator;
 
 public class Task03Main {
 
@@ -22,6 +23,25 @@ public class Task03Main {
             Comparator<? super T> order,
             BiConsumer<? super T, ? super T> minMaxConsumer) {
 
-        // your implementation here
+        Iterator<? extends T> iterator = stream.iterator();
+        T min = null;
+        T max = null;
+
+        if (iterator.hasNext()){
+            min = iterator.next();
+            max = min;
+        }
+
+        while (iterator.hasNext()){
+            T currentElement = iterator.next();
+
+            if (order.compare(currentElement,min) < 0)
+                min = currentElement;
+
+            if (order.compare(currentElement,max) > 0)
+                max = currentElement;
+        }
+
+        minMaxConsumer.accept(min,max);
     }
 }
