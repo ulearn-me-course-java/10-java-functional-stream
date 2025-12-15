@@ -1,6 +1,5 @@
 package com.example.task05;
 
-import com.example.task05.ITests;
 import org.junit.Test;
 
 import java.util.Arrays;
@@ -15,9 +14,9 @@ public class TestsImpl implements ITests {
     public void testExample() {
 
         // Random variables
-        String randomFrom = "..."; // Некоторая случайная строка. Можете выбрать ее самостоятельно.
-        String randomTo = "...";  // Некоторая случайная строка. Можете выбрать ее самостоятельно.
-        int randomSalary = 100;  // Некоторое случайное целое положительное число. Можете выбрать его самостоятельно.
+        String randomFrom = "Все любят шарики"; // Некоторая случайная строка. Можете выбрать ее самостоятельно.
+        String randomTo = "Сырные шарики";  // Некоторая случайная строка. Можете выбрать ее самостоятельно.
+        int randomSalary = 75;  // Некоторое случайное целое положительное число. Можете выбрать его самостоятельно.
 
         // Создание списка из трех почтовых сообщений.
         MailMessage firstMessage = new MailMessage(

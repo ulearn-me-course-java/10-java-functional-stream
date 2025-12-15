@@ -5,19 +5,16 @@ import java.util.stream.IntStream;
 public class Task02Main {
 
     public static void main(String[] args) {
-
-        /*
         cycleGrayCode(2)
                 .limit(10)
-                .forEach(System.out::println);
-        */
-
+                .forEach(System.out::print);
     }
 
     public static IntStream cycleGrayCode(int n) {
+        if(n > 16 || n < 1)
+            throw new IllegalArgumentException();
 
-        return null; // your implementation here
-
+        return IntStream.iterate(0, x -> (x+1)%(1<<n)).map(x -> x^(x>>1));
     }
 
 }

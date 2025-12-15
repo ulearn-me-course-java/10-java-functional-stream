@@ -15,7 +15,7 @@ public class Tests {
 
     @BeforeClass
     public static void before() throws URISyntaxException, IOException {
-        String classContent = new String(Files.readAllBytes(Paths.get(Tests.class.getResource("/TestsImpl.java").toURI())));
+        String classContent = new String(Files.readAllBytes(Paths.get(Tests.class.getResource("/com/example/task05/TestsImpl.java").toURI())));
         impl = Reflect.compile("com.example.task05.TestsImpl", classContent).create().get();
     }
 
