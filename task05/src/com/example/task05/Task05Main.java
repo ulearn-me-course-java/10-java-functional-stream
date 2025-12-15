@@ -1,15 +1,12 @@
 package com.example.task05;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.function.Consumer;
 
 public class Task05Main {
 
     public static void main(String[] args) {
 
-        /*
 
         // Random variables
         String randomFrom = "..."; // Некоторая случайная строка. Можете выбрать ее самостоятельно.
@@ -88,8 +85,96 @@ public class Task05Main {
         assert salaries.get(randomTo).equals(Arrays.asList(randomSalary)) : "wrong salaries mailbox content (3)";
 
 
-        */
+
 
     }
+
+}
+
+interface Sendable<T>{
+    String getFrom();
+    String getTo();
+    T getContent();
+}
+
+class MailMessage implements Sendable<String>{
+    private String from;
+    private String to;
+
+    private String content;
+
+    public MailMessage(String from, String to, String content){
+        this.from = from;
+        this.to = to;
+        this.content = content;
+    }
+
+    public String getFrom(){
+        return from;
+    }
+
+    public String getTo(){
+        return to;
+    }
+
+    public String getContent(){
+        return content;
+    }
+
+}
+
+class Salary implements Sendable<Integer>{
+    private Integer salary;
+    private String from;
+    private String to;
+    public Salary(String from, String to, Integer salary){
+        this.salary = salary;
+        this.from = from;
+        this.to = to;
+    }
+
+    public Integer getContent(){
+        return salary;
+    }
+
+    public String getFrom(){
+        return from;
+    }
+    public String getTo(){
+        return to;
+    }
+}
+
+class MailService<T> implements Consumer<Sendable<T>>{
+    private Map<String, List<T>> mailbox = new HashMap<>();
+
+    public void accept(Sendable<T> sendable){
+        if (mailbox.containsKey(sendable.getTo())){
+            List<T> temp = mailbox.get(sendable.getTo());
+            temp.add(sendable.getContent());
+            mailbox.replace(sendable.getTo(), temp);
+        }
+        else{
+            List<T> temp = new ArrayList<>();
+            temp.add(sendable.getContent());
+            mailbox.put(sendable.getTo(), temp);
+        }
+    }
+
+    public Map<String, List<T>> getMailBox(){
+        return new AbstractMap<String, List<T>>() {
+            @Override
+            public Set<Entry<String, List<T>>> entrySet() {
+                return mailbox.entrySet();
+            }
+
+            @Override
+            public List<T> get(Object key) {
+                List<T> value = mailbox.get(key);
+                return value == null ? Collections.emptyList() : value;
+            }
+        };
+    }
+
 
 }
